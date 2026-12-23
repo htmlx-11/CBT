@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBT Exam Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">CBT Practice</div>
+    <div id="headerStatus" class="status">Not started</div>
+  </header>
+
+  <main>
+    <section id="welcome" class="welcome">
+      <p class="eyebrow">EXAM PORTAL</p>
+      <h1>Ready to begin?</h1>
+      <p class="muted">Read the instructions before starting your examination.</p>
+      <button id="openInstructions" class="primary">Continue</button>
+    </section>
+
+    <section id="exam" class="exam hidden" aria-live="polite">
+      <div class="exam-heading">
+        <div>
+          <p class="eyebrow">PRACTICE EXAM</p>
+          <h1 id="subjectTitle">General Questions</h1>
+        </div>
+        <div class="timer-wrap">
+          <span class="muted">Time remaining</span>
+          <strong id="timer">30:00</strong>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span id="questionCounter">Question 1 of 5</span>
+        <span id="answeredCounter">0 answered</span>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+
+      <article class="question-card">
+        <h2 id="questionText"></h2>
+        <div id="options" class="options"></div>
+      </article>
+
+      <nav class="exam-nav" aria-label="Question navigation">
+        <button id="previousButton" class="secondary">Previous</button>
+        <button id="nextButton" class="primary">Next</button>
+      </nav>
+      <button id="submitButton" class="submit-link">Submit examination</button>
+    </section>
+
+    <section id="results" class="results hidden">
+      <p class="eyebrow">EXAMINATION ENDED</p>
+      <h1 id="resultTitle">Your result</h1>
+      <p id="resultMessage" class="muted"></p>
+      <div class="score" id="score"></div>
+      <button id="restartButton" class="primary">Back to start</button>
+    </section>
+  </main>
+
+  <div id="instructionsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <p class="eyebrow">BEFORE YOU START</p>
+      <h2 id="modalTitle">Examination instructions</h2>
+      <ul>
+        <li>The examination lasts 30 minutes.</li>
+        <li>Fullscreen mode is required before questions appear.</li>
+        <li>Leaving fullscreen, switching tabs, or changing window focus ends this attempt.</li>
+        <li>Your selected answers are saved during the attempt.</li>
+      </ul>
+      <p class="notice">Focus detection depends on browser and operating-system behaviour. This prototype is for learning, not secure proctoring.</p>
+      <div class="modal-actions">
+        <button id="cancelStart" class="secondary">Cancel</button>
+        <button id="startButton" class="primary">Start examination</button>
+      </div>
+      <p id="startError" class="error" role="alert"></p>
+    </div>
+  </div>
+
+  <div id="terminationModal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true">
+    <div class="modal">
+      <p class="eyebrow">ATTEMPT TERMINATED</p>
+      <h2>Examination ended</h2>
+      <p id="terminationReason" class="muted"></p>
+      <button id="showResultsButton" class="primary">View results</button>
+    </div>
+  </div>
+</body>
+</html>
